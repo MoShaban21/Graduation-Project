@@ -1,0 +1,1602 @@
+[
+  {
+    "timestamp": "2026-05-13 14:09:53",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 14:09:53",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 14:09:53",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 14:10:33",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 14:10:33",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 14:10:33",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 14:11:12",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 14:11:12",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 14:11:12",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 14:28:00",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 14:28:00",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 14:28:00",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 14:36:18",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 14:36:18",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 14:36:18",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:03:50",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:03:50",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:03:50",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:05:02",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:05:02",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:05:02",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:05:48",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:05:48",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:05:49",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:05:49",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 100,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:06:00",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 851,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:06:00",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 851,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:06:10",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 841,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:06:10",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 841,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:06:45",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:06:45",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:06:45",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:14:50",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:14:50",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:14:51",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:14:51",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 100,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:18:30",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:18:30",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:18:31",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:18:31",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 100,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:18:41",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 897,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:18:41",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 897,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:18:51",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 841,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:18:51",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 841,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:20:04",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:20:04",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:20:04",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:20:05",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 100,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:20:15",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 899,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:20:15",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 899,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:20:25",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 920,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:20:25",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 920,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:26:34",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:26:34",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:26:34",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:26:34",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 100,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:26:45",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 908,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:26:45",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 908,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:26:55",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 890,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:26:55",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 890,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:29:55",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:29:55",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:29:55",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:29:56",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 100,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:30:06",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 909,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:30:06",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 909,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:30:16",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 896,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:30:16",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 896,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:57:30",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:57:30",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:57:30",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:57:31",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 100,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:57:41",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 841,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:57:41",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 841,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:57:51",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 860,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:57:51",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 860,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:59:36",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:59:36",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:59:37",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:59:37",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 100,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:59:47",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 861,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:59:47",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 861,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:59:57",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 820,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 18:59:57",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 820,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 19:03:43",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 19:03:43",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 19:03:43",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 19:03:43",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 100,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 19:03:53",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 839,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 19:03:54",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 839,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 19:04:04",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 901,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 19:04:04",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 901,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 19:06:25",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 19:06:25",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 19:06:25",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 19:06:26",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 100,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 19:06:36",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 869,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 19:06:36",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 869,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 19:06:46",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 847,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 19:06:46",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 847,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 21:22:46",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 21:22:46",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "MEDIUM",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 21:22:47",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 21:24:51",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 21:24:51",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "MEDIUM",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 21:24:51",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 21:24:52",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 100,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 21:25:02",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 996,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 21:25:02",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "MEDIUM",
+    "count": 996,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 21:41:21",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 21:41:21",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-13 21:41:21",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:05:38",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:05:38",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:05:38",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:08:04",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:08:04",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:08:04",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:09:05",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:09:05",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:09:05",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:09:06",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 100,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:09:16",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 991,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:09:16",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 991,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:11:14",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:11:14",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:11:14",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:16:41",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:16:41",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:16:41",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:17:23",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:17:23",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:17:33",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 24,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:17:43",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 25,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:17:43",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 25,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:17:53",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 25,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:17:53",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 25,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:18:03",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 25,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:18:13",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 25,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:18:13",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 25,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:18:23",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 25,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:18:23",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 25,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:18:46",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:18:47",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:18:47",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:18:48",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 100,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:18:58",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 2266,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:18:58",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 2266,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:19:08",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 2457,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:19:18",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 2712,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:19:18",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 2712,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:19:28",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 1590,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:19:28",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 1590,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:19:38",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 1521,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:19:48",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 2662,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:19:48",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 2662,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:19:58",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 1713,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:19:58",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 1713,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:20:08",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 2359,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:20:18",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 1567,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:20:18",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 1567,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:21:19",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:21:19",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:21:19",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:21:20",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 100,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:21:30",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 2110,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:21:30",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 2110,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:21:40",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 1741,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:21:50",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 1413,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:21:50",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 1413,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:22:00",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 1383,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:22:10",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 1955,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:22:10",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 1955,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:22:20",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 1689,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:22:30",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 2355,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:22:30",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 2355,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:22:40",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 2183,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:22:40",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 2183,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:22:50",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 834,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:22:50",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 834,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:33:13",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:33:13",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:33:13",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:33:13",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 100,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:33:23",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 1384,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:33:23",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 1384,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:33:33",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 1414,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:33:33",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 1414,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:33:43",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 2133,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:33:53",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 658,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:33:54",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 658,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 00:34:03",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "HIGH",
+    "count": 647,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 01:47:42",
+    "src": "192.168.1.2",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 05:28:00",
+    "src": "192.168.1.2",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 07:40:32",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 07:40:32",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 07:40:32",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 19:48:22",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 19:48:22",
+    "src": "192.168.56.102",
+    "attack_type": "AI_ANOMALY",
+    "severity": "LOW",
+    "count": 20,
+    "proto": "TCP"
+  },
+  {
+    "timestamp": "2026-05-14 19:48:22",
+    "src": "192.168.56.102",
+    "attack_type": "SYN_FLOOD",
+    "severity": "MEDIUM",
+    "count": 50,
+    "proto": "TCP"
+  }
+]

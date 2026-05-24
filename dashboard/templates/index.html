@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hybrid IDS Dashboard</title>
+  <script src="/static/chart.umd.min.js"></script>
+
+  <style>
+    /* ── Design tokens ── */
+    :root {
+      --primary:  #171F2C;
+      --accent:   #3b82f6;
+      --dark:     #0f1621;
+      --surface:  #1e2a44;
+      --danger:   #f87171;
+      --success:  #4ade80;
+      --border:   rgba(255,255,255,0.06);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0a0e17;
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--primary);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .logo { font-size: 21px; font-weight: 700; }
+    .user-section { display: flex; align-items: center; gap: 15px; }
+    #datetime { text-align: center; font-size: 14px; line-height: 1.6; color: #94a3b8; }
+
+    /* ── Navbar ── */
+    .nav-bar {
+      background: var(--surface);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid #334155;
+    }
+    .tab {
+      padding: 9px 20px;
+      cursor: pointer;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: background 0.2s;
+      user-select: none;
+    }
+    .tab:hover  { background: rgba(59,130,246,0.2); }
+    .tab.active { background: var(--accent); color: #fff; }
+    .right-nav  { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+    .search-bar {
+      background: #0f1621;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 8px 12px;
+      width: 220px;
+      color: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-bar:focus { border-color: var(--accent); }
+
+    /* ── Content padding ── */
+    .content { padding: 20px; }
+
+    /* ── Metric cards ── */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+    .card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    .card h3   { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: .5px; }
+    .card .value { font-size: 30px; font-weight: 700; margin-top: 6px; }
+
+    /* ── Alert table ── */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    table { width: 100%; min-width: 720px; border-collapse: collapse; background: var(--surface); }
+    th, td { padding: 12px 14px; text-align: left; }
+    th { background: var(--primary); font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: .5px; }
+    tbody tr { border-bottom: 1px solid var(--border); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(255,255,255,0.03); }
+
+    /* ── Severity badges ── */
+    .sev {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .4px;
+    }
+    .HIGH   { background: #7f1d1d; color: #fca5a5; }
+    .MEDIUM { background: #78350f; color: #fcd34d; }
+    .LOW    { background: #14532d; color: #86efac; }
+
+    /* ── Confidence badge ── */
+    .confidence {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .confidence.high   { background: #450a0a; color: #fca5a5; }
+    .confidence.medium { background: #431407; color: #fcd34d; }
+    .confidence.low    { background: #052e16; color: #86efac; }
+
+    /* ── Action buttons ── */
+    .action-btn {
+      padding: 5px 11px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 600;
+      margin: 2px;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .action-btn:hover  { opacity: 0.82; }
+    .action-btn:active { transform: scale(0.96); }
+    .btn-fp        { background: #78350f; color: #fef3c7; }
+    .btn-safe      { background: #14532d; color: #d1fae5; }
+    .btn-block     { background: #991b1b; color: #fee2e2; }
+    .btn-whitelist { background: #1e3a5f; color: #93c5fd; }
+
+    /* ── Chart layout ── */
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 700px) { .charts-row { grid-template-columns: 1fr; } }
+
+    .chart-container {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+    .chart-container h3 { font-size: 13px; color: #94a3b8; margin-bottom: 14px; text-transform: uppercase; letter-spacing: .5px; }
+
+    /* Chart.js needs position:relative + explicit height on the wrapper */
+    .chart-box          { position: relative; width: 100%; }
+    .chart-box.doughnut { height: 260px; }
+    .chart-box.timeline { height: 210px; }
+    .chart-box canvas   { position: absolute; top: 0; left: 0; width: 100% !important; height: 100% !important; }
+
+    .no-data {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: #475569;
+      pointer-events: none;
+    }
+
+    /* ══════════════════════════════════════════════
+       BLOCKED IPs TAB  — fully redesigned
+    ══════════════════════════════════════════════ */
+    .blocked-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .blocked-header h2 { font-size: 18px; font-weight: 700; }
+
+    .blocked-stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .bstat {
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 12px 22px;
+      text-align: center;
+      border: 1px solid var(--border);
+      min-width: 130px;
+    }
+    .bstat .bl { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: .5px; }
+    .bstat .bv { font-size: 24px; font-weight: 700; color: #f87171; margin-top: 4px; }
+
+    /* Empty state */
+    .blocked-empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: #475569;
+    }
+    .blocked-empty .icon { font-size: 48px; margin-bottom: 12px; }
+    .blocked-empty p { font-size: 15px; }
+
+    /* Blocked IP cards */
+    .blocked-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 12px;
+    }
+
+    .blocked-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid #ef4444;
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s;
+    }
+    .blocked-card:hover { border-color: #f87171; }
+
+    .blocked-card .bc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .bc-ip {
+      font-size: 16px;
+      font-weight: 700;
+      font-family: 'Courier New', monospace;
+      color: #f87171;
+      word-break: break-all;
+    }
+    .bc-reason {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      white-space: nowrap;
+    }
+    .bc-reason.auto     { background: #7f1d1d; color: #fca5a5; }
+    .bc-reason.operator { background: #1e3a5f; color: #93c5fd; }
+
+    .bc-meta {
+      font-size: 12px;
+      color: #64748b;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .btn-unblock {
+      align-self: flex-end;
+      background: #7f1d1d;
+      color: #fca5a5;
+      border: 1px solid #991b1b;
+      padding: 7px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-unblock:hover { background: #991b1b; color: #fff; }
+
+    /* Loading spinner */
+    .spinner {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 2px solid #334155;
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Generic util button */
+    .util-btn {
+      background: #1e2a44;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .util-btn:hover { background: #334155; color: #e2e8f0; }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: #475569;
+      background: #0f1621;
+      margin-top: 24px;
+      font-size: 13px;
+    }
+
+  .list-container {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 20px;
+}
+  .list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background: #0f1621;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+  .remove-btn {
+  background: #b91c1c;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+  .remove-btn:hover { background: #dc2626; }
+  </style>
+</head>
+
+<body>
+
+<!-- ══ HEADER ══════════════════════════════════════════════ -->
+<header>
+  <div class="logo">Hybrid Intrusion Detection System</div>
+  <div class="user-section">
+    <div id="datetime"></div>
+    <button onclick="logout()"
+      style="background:#ef4444;color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:600;">
+      Logout
+    </button>
+  </div>
+</header>
+
+<!-- ══ NAVBAR ══════════════════════════════════════════════ -->
+<div class="nav-bar">
+  <div class="tab active" onclick="switchTab(0)">Live Monitoring</div>
+  <div class="tab" onclick="switchTab(1)">Analytics</div>
+  <div class="tab" onclick="switchTab(2)">Blocked IPs</div>
+  <div class="tab" onclick="switchTab(3)">Whitelist</div>
+  <div class="right-nav">
+    <input type="text" class="search-bar"
+          placeholder="Search IP or attack type…"
+          oninput="filterTable(this.value)">
+  </div>
+</div>
+
+<!-- ══ TAB 0 — LIVE MONITORING ════════════════════════════ -->
+<div id="tab-0" class="content" style="background-color:var(--primary);">
+  <div class="metrics">
+    <div class="card">
+      <h3>Total Alerts</h3>
+      <div class="value" id="total-live">0</div>
+    </div>
+    <div class="card">
+      <h3>High Severity</h3>
+      <div class="value" id="high-live" style="color:#f87171;">0</div>
+    </div>
+    <div class="card">
+      <h3>Unique IPs</h3>
+      <div class="value" id="ips-live">0</div>
+    </div>
+    <div class="card">
+      <h3>False Positives</h3>
+      <div class="value" id="fp-live" style="color:#4ade80;">0</div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Source IP</th>
+          <th>Attack Type</th>
+          <th>Severity</th>
+          <th>Confidence</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="alert-body">
+        <tr>
+          <td colspan="6" style="text-align:center;color:#475569;padding:32px;">
+            Waiting for alerts…
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ TAB 1 — ANALYTICS ══════════════════════════════════ -->
+<div id="tab-1" class="content" style="background-color:var(--primary); display:none;">
+  <div class="charts-row">
+    <div class="chart-container">
+      <h3>Threat Types</h3>
+      <div class="chart-box doughnut" id="box-threat">
+        <canvas id="threatDoughnut"></canvas>
+        <div class="no-data" id="nd-threat">No data yet</div>
+      </div>
+    </div>
+    <div class="chart-container">
+      <h3>Severity Distribution</h3>
+      <div class="chart-box doughnut" id="box-severity">
+        <canvas id="severityDoughnut"></canvas>
+        <div class="no-data" id="nd-severity">No data yet</div>
+      </div>
+    </div>
+  </div>
+  <div class="chart-container">
+    <h3>Alerts Over Time</h3>
+    <div class="chart-box timeline" id="box-timeline">
+      <canvas id="timelineChart"></canvas>
+      <div class="no-data" id="nd-timeline">No data yet</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TAB 2 — BLOCKED IPs ════════════════════════════════ -->
+<div id="tab-2" class="content" style="background-color:var(--primary); display:none;">
+
+  <div class="blocked-header">
+    <h2>Blocked IPs</h2>
+    <button class="util-btn" onclick="loadBlockedIPs()">
+      Refresh
+    </button>
+  </div>
+
+  <!-- Summary stats bar -->
+  <div class="blocked-stats">
+    <div class="bstat">
+      <div class="bl">Blocked now</div>
+      <div class="bv" id="bstat-count">—</div>
+    </div>
+    <div class="bstat">
+      <div class="bl">Auto-blocked</div>
+      <div class="bv" id="bstat-auto" style="color:#f59e0b;">—</div>
+    </div>
+    <div class="bstat">
+      <div class="bl">Operator-blocked</div>
+      <div class="bv" id="bstat-op" style="color:#93c5fd;">—</div>
+    </div>
+  </div>
+
+  <!-- Card grid — filled by JS -->
+  <div id="blocked-container">
+    <div style="color:#64748b;padding:20px;">
+      <span class="spinner"></span> Loading…
+    </div>
+  </div>
+</div>
+
+<!-- ══ TAB 3 — WHITELIST ════════════════════════════════ -->
+<div id="tab-3" class="content" style="background-color:var(--primary); display:none;">
+  <div class="list-container">
+    <h2>Whitelist (Safe IPs)</h2>
+    <button class="util-btn" onclick="loadWhitelist()">
+      Refresh
+    </button>
+    <div id="whitelist-container">
+      Loading whitelist...
+    </div>
+  </div>
+</div>
+<footer>© 2026 Desha3 — Hybrid Network Intrusion Detection System</footer>
+
+<!-- ══════════════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════════ -->
+<script>
+"use strict";
+
+// ─── Global state ────────────────────────────────────────────
+let currentTab   = 0;
+let fpCount      = 0;
+let allAlerts    = [];
+
+// Chart.js instances (kept so we can destroy before redrawing)
+let timelineChart  = null;
+let threatChart    = null;
+let severityChart  = null;
+
+// ─── Blocked IPs: store full objects, keyed by IP string ─────
+// This is the fix for [object Object]: we always work with the
+// string ip field, never the whole object.
+let blockedMap = {};   // { "1.2.3.4": { ip, reason, blocked_at, ... } }
+
+
+// ═══════════════════════════════════════════════════════════════
+// UTILITIES
+// ═══════════════════════════════════════════════════════════════
+
+/**
+ * Escape a string so it is safe to put inside HTML.
+ * Without this, an attacker could inject a malicious IP like:
+ *   1.2.3.4" onclick="stealData()
+ * and your onclick attribute would run their code.
+ */
+function esc(str) {
+  if (str === null || str === undefined) return "—";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/** Show or hide the "No data yet" overlay for a chart box. */
+function setNoData(boxId, ndId, hasData) {
+  const el = document.getElementById(ndId);
+  if (el) el.style.display = hasData ? "none" : "flex";
+}
+
+
+// ═══════════════════════════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════════════════════════
+
+function logout() {
+  if (confirm("Log out?")) window.location.href = "/logout";
+}
+
+
+// ═══════════════════════════════════════════════════════════════
+// CLOCK
+// ═══════════════════════════════════════════════════════════════
+
+function updateDateTime() {
+  const now = new Date();
+  document.getElementById("datetime").innerHTML =
+    now.toLocaleDateString("en-GB") +
+    "<br>" +
+    now.toLocaleTimeString("en-US", { hour12: false });
+}
+setInterval(updateDateTime, 1000);
+updateDateTime();
+
+
+// ═══════════════════════════════════════════════════════════════
+// TAB SWITCHING
+// ═══════════════════════════════════════════════════════════════
+
+function switchTab(index) {
+  // Show only the selected tab
+  [0, 1, 2, 3].forEach(i => {
+    const tabEl = document.getElementById("tab-" + i);
+    if (tabEl) tabEl.style.display = (i === index ? "block" : "none");
+  });
+
+  // Highlight the active tab button
+  document.querySelectorAll(".tab").forEach((t, i) => {
+    t.classList.toggle("active", i === index);
+  });
+
+  currentTab = index;
+
+  // Load data for the tab
+  if (index === 1) setTimeout(loadAnalytics, 80);
+  if (index === 2) loadBlockedIPs();
+  if (index === 3) loadWhitelist();
+}
+
+
+// ═══════════════════════════════════════════════════════════════
+// CONFIDENCE BADGE
+// ═══════════════════════════════════════════════════════════════
+
+/**
+ * Turn an alert object into a 0-100 confidence percentage.
+ * We try three data sources in order of reliability.
+ */
+function deriveConfidence(a) {
+  // 1. Explicit field from backend (best)
+  if (a.confidence && Number(a.confidence) > 0) {
+    return Math.min(100, Math.max(0, Math.round(Number(a.confidence))));
+  }
+
+  // 2. Raw Isolation Forest score (-0.75 = very anomalous, -0.05 = barely)
+  if (a.ai_score !== undefined && a.ai_score !== null) {
+    const s = parseFloat(a.ai_score);
+    if (!isNaN(s)) {
+      return Math.max(45, Math.min(98, Math.round(68 + s * -72)));
+    }
+  }
+
+  // 3. Fallback: estimate from severity label
+  return { HIGH: 88, MEDIUM: 68, LOW: 48 }[
+    (a.severity || "LOW").toUpperCase()
+  ] ?? 55;
+}
+
+function confidenceBadge(a) {
+  const pct  = deriveConfidence(a);
+  const tier = pct >= 75 ? "high" : pct >= 60 ? "medium" : "low";
+  return `<span class="confidence ${tier}">${pct}%</span>`;
+}
+
+
+// ═══════════════════════════════════════════════════════════════
+// LIVE MONITORING
+// ═══════════════════════════════════════════════════════════════
+
+async function loadLive() {
+  try {
+    const res = await fetch("/api/alerts");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+
+    allAlerts = await res.json();
+    renderAlerts(allAlerts);
+
+    document.getElementById("total-live").textContent = allAlerts.length;
+    document.getElementById("high-live").textContent  =
+      allAlerts.filter(a => a.severity === "HIGH").length;
+    document.getElementById("ips-live").textContent   =
+      new Set(allAlerts.map(a => a.src)).size;
+    document.getElementById("fp-live").textContent    = fpCount;
+
+  } catch (e) {
+    console.error("loadLive:", e);
+  }
+}
+
+function renderAlerts(list) {
+  const tbody = document.getElementById("alert-body");
+
+  if (!list || list.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6"
+      style="text-align:center;color:#475569;padding:32px;">
+      No alerts yet</td></tr>`;
+    return;
+  }
+
+  // Build rows without putting raw data into onclick strings.
+  // Instead we use data-* attributes and read them in the handler.
+  tbody.innerHTML = list.slice().reverse().map((a, idx) => {
+    // Store the alert index so the handler can look up data safely
+    const i = list.length - 1 - idx;  // reverse index into allAlerts
+    return `
+    <tr>
+      <td style="font-size:12px;color:#94a3b8;">${esc(a.timestamp)}</td>
+      <td><code style="font-size:12px;">${esc(a.src)}</code></td>
+      <td style="font-size:13px;">${esc(a.attack_type)}</td>
+      <td><span class="sev ${esc(a.severity)}">${esc(a.severity)}</span></td>
+      <td>${confidenceBadge(a)}</td>
+      <td>
+        <button class="action-btn btn-fp"
+          data-src="${esc(a.src)}"
+          data-type="${esc(a.attack_type)}"
+          data-sev="${esc(a.severity)}"
+          data-action="false_positive"
+          onclick="takeAction(this)">False Positive</button>
+
+        <button class="action-btn btn-safe"
+          data-src="${esc(a.src)}"
+          data-type="${esc(a.attack_type)}"
+          data-sev="${esc(a.severity)}"
+          data-action="safe"
+          onclick="takeAction(this)">Mark Safe</button>
+
+        <button class="action-btn btn-block"
+          data-ip="${esc(a.src)}"
+          onclick="blockIP(this.dataset.ip)">Block IP</button>
+
+        <button class="action-btn btn-whitelist"
+          data-ip="${esc(a.src)}"
+          onclick="addToWhitelist(this.dataset.ip)">Whitelist</button>
+      </td>
+    </tr>`;
+  }).join("");
+}
+
+/** Filter the table as the user types in the search bar. */
+function filterTable(query) {
+  const q = query.toLowerCase().trim();
+  if (!q) { renderAlerts(allAlerts); return; }
+  renderAlerts(allAlerts.filter(a =>
+    (a.src         || "").toLowerCase().includes(q) ||
+    (a.attack_type || "").toLowerCase().includes(q) ||
+    (a.severity    || "").toLowerCase().includes(q)
+  ));
+}
+
+/**
+ * Handle "False Positive" and "Mark Safe" button clicks.
+ * We read data from the button's data-* attributes so no raw
+ * strings are ever evaluated as code.
+ */
+function takeAction(btn) {
+  const src        = btn.dataset.src;
+  const attackType = btn.dataset.type;
+  const severity   = btn.dataset.sev;
+  const action     = btn.dataset.action;
+
+  // Disable the whole row's buttons to prevent double-clicking
+  const row = btn.closest("tr");
+  if (row) {
+    row.querySelectorAll("button").forEach(b => {
+      b.disabled             = true;
+      b.style.opacity        = "0.35";
+      b.style.pointerEvents  = "none";
+    });
+  }
+  btn.disabled           = false;
+  btn.style.opacity      = "1";
+  btn.style.pointerEvents = "auto";
+  btn.textContent = action === "false_positive" ? "✓ FP" : "✓ Safe";
+
+  if (action === "false_positive") {
+    fpCount++;
+    document.getElementById("fp-live").textContent = fpCount;
+  }
+
+  fetch("/api/feedback", {
+    method:  "POST",
+    headers: { "Content-Type": "application/json" },
+    body:    JSON.stringify({ src, attack_type: attackType, severity, action })
+  }).catch(e => console.error("feedback:", e));
+}
+
+/** Block an IP and refresh the Blocked IPs list. */
+async function blockIP(ip) {
+  if (!ip || !confirm(`Block IP: ${ip}?\n\nThis adds a firewall rule immediately.`)) return;
+  try {
+    const res = await fetch("/api/block", {
+      method:  "POST",
+      headers: { "Content-Type": "application/json" },
+      body:    JSON.stringify({ src: ip })
+    });
+    if (res.ok) {
+      alert("✅ " + ip + " has been blocked.");
+      loadBlockedIPs();
+    } else {
+      alert("⚠️ Server could not block " + ip);
+    }
+  } catch (e) {
+    alert("Connection error — is the server running?");
+  }
+}
+
+async function addToWhitelist(ip) {
+  if (!ip || !confirm(`Add ${ip} to whitelist?`)) return;
+  try {
+    const res = await fetch("/api/whitelist", {
+      method:  "POST",
+      headers: { "Content-Type": "application/json" },
+      body:    JSON.stringify({ ip })
+    });
+    alert(res.ok ? "✅ " + ip + " whitelisted." : "⚠️ Could not whitelist " + ip);
+  } catch (e) {
+    alert("Connection error");
+  }
+}
+
+
+// ═══════════════════════════════════════════════════════════════
+// BLOCKED IPs TAB
+// ═══════════════════════════════════════════════════════════════
+
+/**
+ * Normalise one item from /api/blocked regardless of what shape
+ * the backend sends it in.
+ *
+ * Your backend (ip_blocker.py) returns objects like:
+ *   { "ip": "1.2.3.4", "reason": "IDS:...", "blocked_at": "...", "active": true }
+ *
+ * But some endpoints return plain strings. This function handles both.
+ */
+function normaliseBlockedItem(raw) {
+  // Plain string
+  if (typeof raw === "string") {
+    return { ip: raw, reason: "unknown", blocked_at: null, active: true };
+  }
+
+  // Object — the expected format
+  if (typeof raw === "object" && raw !== null) {
+    return {
+      ip:         raw.ip || raw.address || raw.src || String(raw),
+      reason:     raw.reason || raw.cause || "IDS",
+      blocked_at: raw.blocked_at || raw.timestamp || null,
+      active:     raw.active !== undefined ? raw.active : true
+    };
+  }
+
+  // Anything else — should never happen but handle gracefully
+  return { ip: String(raw), reason: "unknown", blocked_at: null, active: true };
+}
+
+async function loadBlockedIPs() {
+  const container = document.getElementById("blocked-container");
+  container.innerHTML =
+    `<div style="color:#64748b;padding:20px;">
+       <span class="spinner"></span> Loading blocked IPs…
+     </div>`;
+
+  try {
+    const res = await fetch("/api/blocked");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+
+    const rawList = await res.json();
+
+    // Normalise every item into { ip, reason, blocked_at, active }
+    const items = (Array.isArray(rawList) ? rawList : [])
+      .map(normaliseBlockedItem)
+      .filter(item => item.active !== false);   // skip already-unblocked entries
+
+    // Rebuild the lookup map (used by unblockIP)
+    blockedMap = {};
+    items.forEach(item => { blockedMap[item.ip] = item; });
+
+    // Update summary stats
+    const autoCount = items.filter(i =>
+      (i.reason || "").toUpperCase().includes("AUTO")).length;
+    const opCount   = items.length - autoCount;
+
+    document.getElementById("bstat-count").textContent = items.length;
+    document.getElementById("bstat-auto").textContent  = autoCount;
+    document.getElementById("bstat-op").textContent    = opCount;
+
+    // Render cards
+    if (items.length === 0) {
+      container.innerHTML = `
+        <div class="blocked-empty">
+          <div class="icon">🛡️</div>
+          <p>No IPs are currently blocked.</p>
+          <p style="margin-top:6px;font-size:13px;color:#334155;">
+            Block an IP from the Live Monitoring tab.
+          </p>
+        </div>`;
+      return;
+    }
+
+    // Each card stores the IP in a data-ip attribute — no raw string in onclick.
+    container.innerHTML = `<div class="blocked-grid">` +
+      items.map(item => {
+        const isAuto = (item.reason || "").toUpperCase().includes("AUTO");
+        const reasonLabel = isAuto ? "auto-blocked" : "operator";
+        const reasonClass = isAuto ? "auto" : "operator";
+
+        // Format the time nicely if we have it
+        let timeStr = "";
+        if (item.blocked_at) {
+          try {
+            const d = new Date(item.blocked_at);
+            timeStr = isNaN(d.getTime())
+              ? item.blocked_at
+              : d.toLocaleString("en-GB");
+          } catch (_) {
+            timeStr = item.blocked_at;
+          }
+        }
+
+        return `
+        <div class="blocked-card">
+          <div class="bc-top">
+            <span class="bc-ip">${esc(item.ip)}</span>
+            <span class="bc-reason ${reasonClass}">${reasonLabel}</span>
+          </div>
+          <div class="bc-meta">
+            ${item.reason
+              ? `<span>Reason: ${esc(item.reason)}</span>`
+              : ""}
+            ${timeStr
+              ? `<span>Blocked: ${esc(timeStr)}</span>`
+              : ""}
+          </div>
+          <button class="btn-unblock"
+                  data-ip="${esc(item.ip)}"
+                  onclick="unblockIP(this)">
+            Unblock
+          </button>
+        </div>`;
+      }).join("") +
+    `</div>`;
+
+  } catch (e) {
+    console.error("loadBlockedIPs:", e);
+    container.innerHTML =
+      `<p style="color:#f87171;padding:20px;">
+         ⚠️ Error loading blocked IPs — ${esc(e.message)}
+       </p>`;
+    document.getElementById("bstat-count").textContent = "!";
+    document.getElementById("bstat-auto").textContent  = "!";
+    document.getElementById("bstat-op").textContent    = "!";
+  }
+}
+
+/**
+ * THE CORE FIX for [object Object]:
+ *
+ * The old code:  onclick="unblockIP('${ip}')"  where ip was an object.
+ * JavaScript silently converts objects to "[object Object]" in strings.
+ *
+ * The new code:
+ *  1. We pass `this` (the button element) to unblockIP().
+ *  2. We read the ip from the button's data-ip attribute.
+ *  3. data-ip was set using esc(item.ip), so it always contains
+ *     the plain IP string, never an object.
+ */
+async function unblockIP(btn) {
+  // Read ip from the data-ip attribute on the button
+  const ip = btn.dataset.ip;
+
+  if (!ip) {
+    alert("Error: no IP address found on this button.");
+    return;
+  }
+
+  if (!confirm(`Unblock ${ip}?\n\nThis removes the firewall rule.`)) return;
+
+  // Disable button while request is in flight
+  btn.disabled    = true;
+  btn.textContent = "Unblocking…";
+
+  try {
+    const res = await fetch("/api/unblock", {
+      method:  "POST",
+      headers: { "Content-Type": "application/json" },
+      body:    JSON.stringify({ ip })   // always a plain string
+    });
+
+    const result = await res.json().catch(() => ({}));
+
+    if (res.ok && result.status === "ok") {
+      // Remove card from view immediately (don't wait for full reload)
+      const card = btn.closest(".blocked-card");
+      if (card) {
+        card.style.opacity    = "0.4";
+        card.style.pointerEvents = "none";
+        card.querySelector(".bc-ip").textContent += " ✓ Unblocked";
+      }
+      // Reload the full list after a short pause
+      setTimeout(loadBlockedIPs, 800);
+    } else {
+      alert("⚠️ Could not unblock " + ip + " — " + (result.message || "server error"));
+      btn.disabled    = false;
+      btn.textContent = "Unblock";
+    }
+  } catch (e) {
+    alert("Connection error");
+    btn.disabled    = false;
+    btn.textContent = "Unblock";
+  }
+}
+
+
+// ═══════════════════════════════════════════════════════════════
+// ANALYTICS
+// ═══════════════════════════════════════════════════════════════
+
+const CHART_OPTS = {
+  responsive:          true,
+  maintainAspectRatio: false,
+  animation:           { duration: 350 },
+  plugins: {
+    legend: {
+      position: "bottom",
+      labels:   { color: "#94a3b8", padding: 14, font: { size: 12 } }
+    }
+  }
+};
+
+async function loadAnalytics() {
+  await loadStatsCharts();
+  await loadTimeline();
+}
+
+async function loadStatsCharts() {
+  try {
+    const res   = await fetch("/api/stats");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const stats = await res.json();
+
+    // ── Threat types doughnut ──
+    const at      = stats.attack_types || {};
+    const tLabels = Object.keys(at);
+    const tData   = Object.values(at);
+    const hasThreat = tData.some(v => v > 0);
+
+    setNoData("box-threat", "nd-threat", hasThreat);
+    if (threatChart) threatChart.destroy();
+
+    threatChart = new Chart(
+      document.getElementById("threatDoughnut"), {
+        type: "doughnut",
+        data: {
+          labels: hasThreat ? tLabels : ["No data"],
+          datasets: [{
+            data:            hasThreat ? tData : [1],
+            backgroundColor: ["#ef4444","#f59e0b","#3b82f6","#22c55e","#a855f7"],
+            borderColor:     "#1e2a44",
+            borderWidth:     2
+          }]
+        },
+        options: { ...CHART_OPTS, cutout: "60%",
+          plugins: { ...CHART_OPTS.plugins,
+            tooltip: { callbacks: {
+              label: c => ` ${c.label}: ${c.parsed}`
+            }}
+          }
+        }
+      }
+    );
+
+    // ── Severity doughnut ──
+    const sev     = stats.severity || {};
+    const sevData = [sev.HIGH||0, sev.MEDIUM||0, sev.LOW||0];
+    const hasSev  = sevData.some(v => v > 0);
+
+    setNoData("box-severity", "nd-severity", hasSev);
+    if (severityChart) severityChart.destroy();
+
+    severityChart = new Chart(
+      document.getElementById("severityDoughnut"), {
+        type: "doughnut",
+        data: {
+          labels: ["HIGH","MEDIUM","LOW"],
+          datasets: [{
+            data:            hasSev ? sevData : [1,1,1],
+            backgroundColor: ["#ef4444","#f59e0b","#22c55e"],
+            borderColor:     "#1e2a44",
+            borderWidth:     2
+          }]
+        },
+        options: { ...CHART_OPTS, cutout: "60%",
+          plugins: { ...CHART_OPTS.plugins,
+            tooltip: { callbacks: {
+              label: c => ` ${c.label}: ${c.parsed}`
+            }}
+          }
+        }
+      }
+    );
+
+  } catch (e) {
+    console.error("statsCharts:", e);
+    setNoData("box-threat",   "nd-threat",   false);
+    setNoData("box-severity", "nd-severity", false);
+  }
+}
+
+async function loadTimeline() {
+  try {
+    const res  = await fetch("/api/timeline");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    const has  = data && data.length > 0;
+
+    setNoData("box-timeline", "nd-timeline", has);
+    if (timelineChart) timelineChart.destroy();
+
+    timelineChart = new Chart(
+      document.getElementById("timelineChart"), {
+        type: "line",
+        data: {
+          labels: has ? data.map(d => (d.time||"").slice(11)) : [],
+          datasets: [{
+            label:           "Alerts",
+            data:            has ? data.map(d => d.count) : [],
+            borderColor:     "#f87171",
+            backgroundColor: "rgba(248,113,113,0.1)",
+            fill:            true,
+            tension:         0.4,
+            borderWidth:     2.5,
+            pointRadius:     3,
+            pointHoverRadius:5
+          }]
+        },
+        options: {
+          ...CHART_OPTS,
+          plugins: { ...CHART_OPTS.plugins, legend: { display: false } },
+          scales: {
+            x: { ticks: { color:"#64748b", font:{size:11}, maxTicksLimit:12 },
+                 grid:  { color:"rgba(71,85,105,0.25)" } },
+            y: { beginAtZero: true,
+                 ticks: { color:"#64748b", font:{size:11}, stepSize:1 },
+                 grid:  { color:"rgba(71,85,105,0.25)" } }
+          }
+        }
+      }
+    );
+  } catch (e) {
+    console.error("timeline:", e);
+    setNoData("box-timeline", "nd-timeline", false);
+  }
+}
+
+
+// ═══════════════════════════════════════════════════════════════
+// AUTO-REFRESH LOOP
+// Runs every 8 seconds. Only fetches data for the visible tab.
+// ═══════════════════════════════════════════════════════════════
+
+loadLive();   // initial load
+
+setInterval(() => {
+  if      (currentTab === 0) loadLive();
+  else if (currentTab === 1) loadAnalytics();
+  else if (currentTab === 2) loadBlockedIPs();
+  else if (currentTab === 3) loadWhitelist();
+}, 8000);
+
+
+// ==================== WHITELIST FUNCTIONS ====================
+async function loadWhitelist() {
+  const container = document.getElementById("whitelist-container");
+  container.innerHTML = "Loading whitelist...";
+  try {
+    const res = await fetch("/api/whitelist");
+    const ips = await res.json();
+    if (!Array.isArray(ips) || ips.length === 0) {
+      container.innerHTML = `<p style="color:#64748b;padding:40px;text-align:center;">No IPs in whitelist yet.</p>`;
+      return;
+    }
+    let html = '';
+    ips.forEach(ip => {
+      html += `
+        <div class="list-item">
+          <span><strong>${esc(ip)}</strong></span>
+          <button class="remove-btn" onclick="removeFromWhitelist('${ip}')">Remove</button>
+        </div>`;
+    });
+    container.innerHTML = html;
+  } catch (e) {
+    console.error(e);
+    container.innerHTML = `<p style="color:#f87171;">Error loading whitelist</p>`;
+  }
+}
+
+async function removeFromWhitelist(ip) {
+  if (!confirm(`Remove ${ip} from whitelist?`)) return;
+  try {
+    const res = await fetch("/api/whitelist/remove", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ip })
+    });
+    if (res.ok) {
+      alert(`✅ ${ip} removed from whitelist`);
+      loadWhitelist();
+    } else {
+      alert("Failed to remove");
+    }
+  } catch (e) {
+    alert("Connection error");
+  }
+}
+
+</script>
+</body>
+</html>
+
